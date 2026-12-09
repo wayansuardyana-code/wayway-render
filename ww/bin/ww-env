@@ -1,0 +1,4 @@
+# source me: picks the NVIDIA Vulkan ICD the toolkit mounted (fallback: ours)
+for f in /etc/vulkan/icd.d/nvidia_icd.json /usr/share/vulkan/icd.d/nvidia_icd.json /etc/vulkan/icd.d/nvidia_icd_ww.json; do [ -f "$f" ] && { export VK_ICD_FILENAMES="$f"; break; }; done
+export NVIDIA_DRIVER_CAPABILITIES=all
+[ -f /etc/ww_chrome_flags ] && export CHROME_FLAGS="$(cat /etc/ww_chrome_flags)"

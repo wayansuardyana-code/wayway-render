@@ -1,0 +1,18 @@
+﻿{
+  "name": "wayway-three-r187",
+  "private": true,
+  "type": "module",
+  "description": "Shared three.js r187 render library for NEW AR51 + WayWay builds (9 Dec 2026). Old builds keep their own pinned three.",
+  "dependencies": {
+    "three": "0.187.0",
+    "postprocessing": "6.39.6",
+    "n8ao": "2.1.1",
+    "three-mesh-bvh": "0.10.0",
+    "three-gpu-pathtracer": "0.0.28"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "@gltf-transform/cli": "4.5.1"
+  }
+}
+

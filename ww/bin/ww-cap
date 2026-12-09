@@ -1,0 +1,3 @@
+#!/bin/bash
+# ww-cap <jobs.json> [--root dir] [--w 1080 --h 1920] [--ram 300]   (same jobs format as cap187.cjs; OUTDIR/PORT env)
+source /opt/ww/bin/ww-env; exec node /opt/ww/cap.cjs "$@"

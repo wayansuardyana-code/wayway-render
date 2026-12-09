@@ -1,0 +1,25 @@
+#!/bin/bash
+# Prints WW_GPU_OK or WW_GPU_FAIL lines. Chrome must report an NVIDIA renderer (never SwiftShader).
+source /opt/ww/bin/ww-env
+echo "WW_NVSMI $(nvidia-smi -L 2>&1 | head -n1)"
+echo "WW_VK icd=$VK_ICD_FILENAMES $(vulkaninfo --summary 2>/dev/null | grep -m1 deviceName | sed 's/.*= //')"
+OK=""
+for F in "$CHROME_FLAGS" "--use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --ignore-gpu-blocklist" \
+         "--use-gl=angle --use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan --ignore-gpu-blocklist --disable-vulkan-surface" \
+         "--use-gl=angle --use-angle=gl-egl --ignore-gpu-blocklist"; do
+  R=$(timeout 90 node /opt/ww/probe.cjs "$F" | grep RENDERER); echo "WW_PROBE [$F] -> $R"
+  if echo "$R" | grep -qi nvidia; then OK="$F"; break; fi
+done
+if [ -n "$OK" ]; then echo "$OK" > /etc/ww_chrome_flags; echo "WW_CHROME_OK $OK"; else echo "WW_GPU_FAIL chrome"; fi
+blender -b --factory-startup --python-expr "
+import bpy,time
+p=bpy.context.preferences.addons['cycles'].preferences
+for t in ('OPTIX','CUDA'):
+  try:
+    p.compute_device_type=t; p.get_devices(); print('WW_BLENDER_CYCLES',t,[d.name for d in p.devices if d.type==t])
+  except Exception as e: print('WW_BLENDER_CYCLES',t,'ERR',e)
+s=bpy.context.scene; s.render.engine='BLENDER_EEVEE'; s.render.resolution_x=s.render.resolution_y=128; s.render.filepath='/tmp/ww_eevee.png'
+t0=time.time(); bpy.ops.render.render(write_still=True)
+import gpu; print('WW_BLENDER_EEVEE', round(time.time()-t0,1),'s', gpu.platform.renderer_get())
+" 2>&1 | grep -E "WW_|Error|error" | head -n 12
+echo "WW_GPUCHECK_DONE"
