@@ -20,7 +20,7 @@ RUN curl -fsSL https://nodejs.org/dist/v22.13.1/node-v22.13.1-linux-x64.tar.xz |
 RUN curl -fsSL https://download.blender.org/release/Blender5.2/blender-5.2.1-linux-x64.tar.xz | tar xJ -C /opt \
  && mv /opt/blender-5.2.1-linux-x64 /opt/blender && /opt/blender/blender --version | head -n1
 # runpodctl (send/receive + self-stop)
-    true; \
+RUN set -e; \
     curl -fsSL https://github.com/runpod/runpodctl/releases/latest/download/runpodctl-linux-amd64.tar.gz | tar xz -C /tmp && install -m755 /tmp/runpodctl /usr/local/bin/runpodctl; \
     chmod +x /usr/local/bin/runpodctl* ; runpodctl version
 # capture kit: puppeteer-core + chrome-headless-shell (+ its apt deps)
