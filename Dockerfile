@@ -34,7 +34,7 @@ ENV CHROME_EXE=/usr/local/bin/chrome-headless-shell \
     CHROME_FLAGS="--use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --ignore-gpu-blocklist"
 # three r187 public deps + CC0 HDRIs (episode src/LUTs travel in the job bundle)
 COPY three_r187/ /opt/ww/three_r187/
-RUN cd /opt/ww/three_r187 && npm ci --no-audit --no-fund && rm -rf /root/.npm
+RUN cd /opt/ww/three_r187 && rm -f package-lock.json && npm install --omit=dev --no-audit --no-fund && rm -rf /root/.npm
 RUN chmod +x /opt/ww/bin/* /opt/ww/start.sh
 WORKDIR /workspace
 CMD ["/opt/ww/start.sh"]
