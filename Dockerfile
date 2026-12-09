@@ -26,7 +26,7 @@ RUN set -e; \
 # capture kit: puppeteer-core + chrome-headless-shell (+ its apt deps)
 WORKDIR /opt/ww
 COPY ww/ /opt/ww/
-RUN npm init -y >/dev/null && npm i puppeteer-core@24 @puppeteer/browsers --no-audit --no-fund \
+RUN apt-get update && npm init -y >/dev/null && npm i puppeteer-core@24 @puppeteer/browsers --no-audit --no-fund \
  && npx @puppeteer/browsers install chrome-headless-shell@stable --path /opt/chrome --install-deps \
  && ln -s "$(find /opt/chrome -name chrome-headless-shell -type f | head -n1)" /usr/local/bin/chrome-headless-shell \
  && rm -rf /var/lib/apt/lists/* /root/.npm
